@@ -1,112 +1,77 @@
-# 🕵️‍♀️ The Case of the Missing Second Order 📦
+# The Case of the Missing Second Order
 
-> 🛒 100K orders. 🇧🇷 One Brazilian marketplace. 🤔 Why did only **3 in 100** customers order again?
+100K orders from a Brazilian marketplace, and one question that stood out: **why did only 3 in 100 customers order again?**
 
-🐘 `PostgreSQL` · 🧮 `SQL` · 📊 `Power BI` · 🗓️ `2016–2018`
+`PostgreSQL` · `SQL` · `Power BI` · `2016–2018`
 
----
+## At a glance
 
-## 🎯 Scoreboard
-
-| 💰 Money in | 📦 Delivered | 🔁 Came back | 🐢 Arrived late |
+| Revenue | Delivered orders | Repeat customers | Late deliveries |
 |:---:|:---:|:---:|:---:|
 | **R$13.22M** | **96K** | **3%** | **6.7%*** |
 
-<sub>*🔎 Share of delivered orders that have a review.</sub>
+<sub>*Share of delivered orders that have a review.</sub>
 
----
+## Dashboard
 
-## 🖼️ The dashboards
+![Sales dashboard](sales.png)
+![Delivery dashboard](delivery.png)
 
-### 💸 Sales
-![💸 Sales dashboard](sales.png)
+## What I found
 
-### 🚚 Delivery
-![🚚 Delivery dashboard](delivery.png)
+### Sales grew, then levelled off
+Monthly revenue went from about R$112K in January 2017 to about R$1M in November 2017, the Black Friday month. In 2018 it stayed roughly flat.
 
----
-
-## 🧩 Clue #1: 📈 The growth spurt
-
-🌱 **Jan 2017:** about R$112K
-🚀 **Nov 2017:** about R$1M (🛍️ Black Friday month)
-😐 **2018:** growth levels off
-
----
-
-## 🧩 Clue #2: 🏆 What sells
+### Five categories to watch
 
 ```text
-💄 Health & beauty     ████████████████████  R$1.23M
-⌚ Watches & gifts     ███████████████████   R$1.17M
-🛏️ Bed, bath & table   █████████████████     R$1.02M
-⚽ Sports & leisure    ███████████████       R$0.95M
-💻 Computer extras     ██████████████        R$0.89M
+Health & beauty       ████████████████████  R$1.23M
+Watches & gifts       ███████████████████   R$1.17M
+Bed, bath & table     █████████████████     R$1.02M
+Sports & leisure      ███████████████       R$0.95M
+Computer accessories  ██████████████        R$0.89M
 ```
 
-💡 ⌚ Watches earn about **R$212 per order**, while 🛏️ bed & bath earns about **R$110**.
+Watches & gifts earns about R$212 per order, while bed, bath & table earns about R$110.
 
----
+### Most customers never came back
+Of 93,358 customers, only 2,801 had more than one delivered order.
 
-## 🧩 Clue #3: 👻 The vanishing customers
+### Late parcels, lower ratings
 
 ```text
-👥 Customers          93,358
-🔁 Ordered again       2,801  (3%)
-👋 Ordered only once  90,557  (97%)
+On time   4.29  █████████████████
+Late      2.27  █████████
 ```
 
----
+## What I would try next
 
-## 🧩 Clue #4: ⏰ Late parcels, grumpy reviews
-
-```text
-✅ On time   ⭐ 4.29  █████████████████
-🐢 Late      ⭐ 2.27  █████████
-```
-
-📉 A gap of about **2 stars**.
-
----
-
-## 🛠️ What I would do next
-
-| 🚨 Problem | 💊 Fix to try | 📏 How I'd check it |
+| Problem | Idea | How I would check it |
 |---|---|---|
-| 🐢 Late parcels | 📲 Warn customers early | ⭐ Review scores |
-| 👻 One-time buyers | 🎁 A/B test a comeback offer | 🔁 Repeat rate |
-| 🏆 Top categories | 📣 Test promotions | 💰 Extra revenue |
+| Late deliveries | Warn customers early | Review scores |
+| One-time buyers | A/B test a comeback offer | Repeat rate |
+| Growth has slowed | Test promotions in top categories | Extra revenue |
 
----
-
-## 🧪 Behind the scenes
+## How it works
 
 ```mermaid
 flowchart LR
-    A[📁 Kaggle CSVs] --> B[🐘 PostgreSQL] --> C[🧮 SQL] --> E[💡 Findings]
-    B --> D[📊 Power BI] --> E
+    A[Kaggle CSVs] --> B[PostgreSQL] --> C[SQL] --> E[Findings]
+    B --> D[Power BI] --> E
 ```
 
-| 🗃️ Query | ❓ Question it answers |
+| Query | Question |
 |---|---|
-| 📅 [Monthly revenue](sql/01_monthly_revenue.sql) | How are sales moving? |
-| 🏆 [Top categories](sql/02_top_categories.sql) | What earns the most? |
-| 🔁 [Repeat customers](sql/03_repeat_customers.sql) | Who comes back? |
-| 🚚 [Delivery and reviews](sql/04_delivery_reviews.sql) | Do delays hurt ratings? |
+| [Monthly revenue](sql/01_monthly_revenue.sql) | How are sales moving? |
+| [Top categories](sql/02_top_categories.sql) | What earns the most? |
+| [Repeat customers](sql/03_repeat_customers.sql) | Who comes back? |
+| [Delivery and reviews](sql/04_delivery_reviews.sql) | Are delays linked to ratings? |
 
-📂 **Data:** [Olist on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+Data: [Olist public dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
----
+## Keep in mind
 
-## ⚠️ Fine print
-
-- 🔗 Late delivery and low ratings are linked, but this doesn't prove cause.
-- ⏳ Newer customers had less time to come back.
-- 🧊 Revenue counts delivered items only, without freight.
-- 📉 2016 is too thin to show in the trend chart.
-
----
-
-### 🙋‍♀️ Made by Deekshitha
-
-💬 Spotted something interesting in the data? Open an issue and tell me!
+- Late delivery and low ratings are linked, but that does not prove cause.
+- Newer customers had less time to order again.
+- Revenue counts delivered items only, without freight.
+- The trend chart leaves out 2016 because there is very little data.
